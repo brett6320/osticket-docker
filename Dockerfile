@@ -4,7 +4,7 @@ FROM php:${PHP_BASE}
 # GA release tag from https://github.com/osTicket/osTicket/releases (non-prerelease)
 ARG OSTICKET_VERSION=v1.18.4
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
         libfreetype6-dev \
         libjpeg62-turbo-dev \
         libpng-dev \
