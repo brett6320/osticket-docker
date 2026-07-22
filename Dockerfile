@@ -1,4 +1,4 @@
-ARG PHP_BASE=8.2-apache
+ARG PHP_BASE=8.2-apache-bookworm
 FROM php:${PHP_BASE}
 
 # GA release tag from https://github.com/osTicket/osTicket/releases (non-prerelease)
@@ -10,12 +10,16 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
         libpng-dev \
         libicu-dev \
         libzip-dev \
+        libc-client2007e-dev \
+        libkrb5-dev \
         unzip \
         ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-configure imap --with-kerberos --with-imap-ssl \
     && docker-php-ext-install -j"$(nproc)" \
         gd \
+        imap \
         intl \
         mysqli \
         opcache \
