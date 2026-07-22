@@ -26,10 +26,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY docker/php.ini /usr/local/etc/php/conf.d/osticket.ini
 
-RUN curl -fsSL "https://github.com/osTicket/osTicket/releases/download/${OSTICKET_VERSION}/osTicket-${OSTICKET_VERSION}.tar.gz" -o /tmp/osticket.tar.gz \
+RUN curl -fsSL "https://github.com/osTicket/osTicket/releases/download/${OSTICKET_VERSION}/osTicket-${OSTICKET_VERSION}.zip" -o /tmp/osticket.zip \
     && mkdir -p /usr/src/osticket \
-    && tar -xzf /tmp/osticket.tar.gz -C /usr/src/osticket \
-    && rm /tmp/osticket.tar.gz \
+    && unzip -q /tmp/osticket.zip -d /usr/src/osticket \
+    && rm /tmp/osticket.zip \
     && rm -rf /var/www/html \
     && mv /usr/src/osticket/upload /var/www/html \
     && rm -rf /usr/src/osticket \
