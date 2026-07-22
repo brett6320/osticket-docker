@@ -17,5 +17,15 @@ fi
 echo "entrypoint: fixing ownership of include/ and attachments/"
 chown -R www-data:www-data /var/www/html/include /var/www/html/attachments 2>/dev/null || true
 
+# Sync TRUSTED_PROXIES from the environment on every start (not just first
+# run) so changing the env var and restarting takes effect. Empty/unset
+# clears it back to disabled, matching ost-config.php's own default.
+if [ -f /var/www/html/include/ost-config.php ]; then
+    escaped_value=$(printf '%s' "${TRUSTED_PROXIES:-}" | sed 's/[&]/\\&/g')
+    echo "entrypoint: setting TRUSTED_PROXIES='${TRUSTED_PROXIES:-}'"
+    sed -i "s#define('TRUSTED_PROXIES', '[^']*');#define('TRUSTED_PROXIES', '${escaped_value}');#" \
+        /var/www/html/include/ost-config.php
+fi
+
 echo "entrypoint: handing off to CMD: $*"
 exec "$@"

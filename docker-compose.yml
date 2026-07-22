@@ -3,6 +3,8 @@ services:
     build: .
     ports:
       - "8080:80"
+    environment:
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
     volumes:
       - osticket_include:/var/www/html/include
       - osticket_attachments:/var/www/html/attachments
