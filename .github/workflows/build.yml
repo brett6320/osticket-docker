@@ -26,8 +26,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      id-token: write
-      attestations: write
     strategy:
       fail-fast: false
       matrix:
@@ -90,6 +88,7 @@ jobs:
           platforms: ${{ matrix.platform }}
           build-args: |
             OSTICKET_VERSION=${{ steps.version.outputs.value }}
+          provenance: false
           outputs: type=image,name=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }},push-by-digest=true,name-canonical=true,push=true
 
       - name: Export digest
