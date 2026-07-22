@@ -1,4 +1,4 @@
-ARG PHP_BASE=8.1-apache
+ARG PHP_BASE=8.2-apache
 FROM php:${PHP_BASE}
 
 # GA release tag from https://github.com/osTicket/osTicket/releases (non-prerelease)

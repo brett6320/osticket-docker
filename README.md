@@ -1,6 +1,6 @@
 # osticket-docker
 
-Docker image for the GA release of [osTicket](https://github.com/osTicket/osTicket), built on `php:8.1-apache`.
+Docker image for the GA release of [osTicket](https://github.com/osTicket/osTicket), built on `php:8.2-apache` (osTicket v1.18.x requires PHP >= 8.2).
 
 The pinned GA version lives in [`VERSION`](VERSION). Bump it and merge to publish a new image tag.
 
