@@ -43,6 +43,16 @@ RUN curl -fsSL "https://github.com/osTicket/osTicket/releases/download/${OSTICKE
     && find /var/www/html -type f -exec chmod 644 {} \; \
     && chmod 0666 /var/www/html/include/ost-config.php
 
+# TOTP (authenticator app) 2FA backend, added since osTicket core only
+# ships email-based 2FA. Registered against Staff2FABackend (agent panel).
+COPY docker/2fa/class.totp2fa.php /var/www/html/include/class.totp2fa.php
+COPY docker/vendor/qrcode.min.js /var/www/html/scp/js/qrcode.min.js
+RUN sed -i "/require_once(INCLUDE_DIR\.'class\.2fa\.php');/a require_once(INCLUDE_DIR.'class.totp2fa.php');" \
+        /var/www/html/include/class.auth.php \
+    && grep -q "class.totp2fa.php" /var/www/html/include/class.auth.php \
+    && chown www-data:www-data /var/www/html/include/class.totp2fa.php /var/www/html/scp/js/qrcode.min.js \
+    && chmod 644 /var/www/html/include/class.totp2fa.php /var/www/html/scp/js/qrcode.min.js
+
 COPY docker/entrypoint.sh /usr/local/bin/osticket-entrypoint
 RUN chmod +x /usr/local/bin/osticket-entrypoint
 
