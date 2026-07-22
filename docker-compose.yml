@@ -1,0 +1,27 @@
+services:
+  osticket:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - osticket_include:/var/www/html/include
+      - osticket_attachments:/var/www/html/attachments
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: osticket
+      MYSQL_USER: osticket
+      MYSQL_PASSWORD: change-me
+      MYSQL_ROOT_PASSWORD: change-me-root
+    volumes:
+      - osticket_db:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  osticket_include:
+  osticket_attachments:
+  osticket_db:
