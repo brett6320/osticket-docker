@@ -9,18 +9,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libjpeg62-turbo-dev \
         libpng-dev \
         libicu-dev \
-        libc-client-dev \
-        libkrb5-dev \
         libzip-dev \
         unzip \
         ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-configure imap --with-kerberos --with-imap-ssl \
     && docker-php-ext-install -j"$(nproc)" \
         gd \
         intl \
-        imap \
         mysqli \
         opcache \
         zip \
